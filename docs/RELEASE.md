@@ -14,9 +14,9 @@
   must change in the same release.
 
 ## Launch day (when the app is approved)
-1. Replace the disabled "Coming soon" button in `site/index.html` (look for the `<!-- REPLACE ... -->`
-   comment) with the official App Store badge and link. QA will start failing on the marker until the
-   comment is removed; that is intentional, so update the check in `tests/qa.py` in the same PR.
+1. Replace the "For iPhone and iPad" label in `site/index.html` (look for the `<!-- REPLACE ... -->`
+   comment) with the official App Store badge and link, and remove the comment. Do not reintroduce
+   "Coming soon" or other-platform wording; `tests/qa.py` fails on it (App Review 2.1 and 2.3.10).
 2. Replace the three screenshots in `site/assets/shots/` and `site/assets/og.jpg` with final ones
    (same filenames; keep under the size budgets in `tests/qa.py`).
 

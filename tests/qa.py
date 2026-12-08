@@ -264,9 +264,10 @@ for name, (pg, text) in parsed.items():
     for bad in ("Zavro", "careeros", "Lorem ipsum", "TODO", "REPLACE_ME"):
         if bad in text:
             fail(f"[{name}] contains disallowed text: {bad}")
-    if "Coming soon" in text and name == "index.html":
-        if "<!-- REPLACE with the official" not in text:
-            fail("[index.html] 'Coming soon' button lacks the REPLACE marker for launch day")
+    # App Review 2.1 (no placeholder content) and 2.3.10 (no other platforms)
+    for bad in ("Coming soon", "coming soon", "Android"):
+        if bad in text:
+            fail(f"[{name}] mentions '{bad}' (App Store review: placeholder or other-platform text)")
 
 # 6. size budgets
 for f in SITE.rglob("*"):
